@@ -42,3 +42,23 @@
   .subtype-select{flex:1 1 100%;width:100%}
 }
 @media print{.mobile-example-list{display:none!important}.table-wrap{display:block!important}}
+
+
+/* Refined Bengali numerals */
+.stat-pill strong,
+.chip-count,
+.col-sl,
+.mobile-example-word,
+.meta-badge {
+  font-family: "Noto Sans Bengali", "Hind Siliguri", sans-serif;
+  font-variant-numeric: lining-nums;
+  font-weight: 600;
+}
+.stat-pill strong {
+  letter-spacing: .01em;
+  line-height: 1.35;
+}
+.chip-count {
+  font-size: .74rem;
+  line-height: 1.5;
+}
