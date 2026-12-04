@@ -1,0 +1,146 @@
+/* SSC বাংলা ভাষার ব্যাকরণ — মূল জাভাস্ক্রিপ্ট */
+(function () {
+  "use strict";
+  const state = { topics: [], currentTopicId: null, topicData: null, activeCategory: "all", activeSubtype: "all", searchQuery: "", practiceMode: false, defsExpanded: true };
+  const dom = {
+    topicNav: document.getElementById("topicNav"), statusBox: document.getElementById("statusBox"), chapterBadge: document.getElementById("chapterBadge"), topicTitle: document.getElementById("topicTitle"), topicSource: document.getElementById("topicSource"),
+    statExamples: document.getElementById("statExamples"), statCategories: document.getElementById("statCategories"), statDefinitions: document.getElementById("statDefinitions"), definitionsGrid: document.getElementById("definitionsGrid"), toggleDefsBtn: document.getElementById("toggleDefsBtn"),
+    searchInput: document.getElementById("searchInput"), clearSearchBtn: document.getElementById("clearSearchBtn"), subtypeSelect: document.getElementById("subtypeSelect"), categoryChips: document.getElementById("categoryChips"), resultsCount: document.getElementById("resultsCount"), practiceHint: document.getElementById("practiceHint"),
+    examplesContainer: document.getElementById("examplesContainer"), practiceToggleBtn: document.getElementById("practiceToggleBtn"), practiceToggleLabel: document.getElementById("practiceToggleLabel"), printBtn: document.getElementById("printBtn"), themeToggleBtn: document.getElementById("themeToggleBtn"), backToTopBtn: document.getElementById("backToTopBtn")
+  };
+  const BN_DIGITS = ["০","১","২","৩","৪","৫","৬","৭","৮","৯"];
+  function toBnNum(num) { return String(num).replace(/\d/g, d => BN_DIGITS[Number(d)]); }
+  function getTotalExamples(meta, categories) {
+    const declared = meta.totalExamples ?? meta.total_examples;
+    if (declared !== undefined && declared !== null && Number.isFinite(Number(declared))) return Number(declared);
+    return categories.reduce((sum, category) => sum + (category.examples || []).length, 0);
+  }
+  function escapeHtml(str) {
+    if (str === null || str === undefined) return "";
+    return String(str).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#039;");
+  }
+  function highlightText(text, query) {
+    const safe = escapeHtml(text);
+    if (!query) return safe;
+    const escapedQuery = query.replace(/[.*+?^\u0024{}()|[\]\\]/g, "\\$&");
+    return safe.replace(new RegExp("(" + escapedQuery + ")", "gi"), "<mark>$1</mark>");
+  }
+  function showStatus(msg) { dom.statusBox.innerHTML = msg; dom.statusBox.classList.remove("hidden"); }
+  function hideStatus() { dom.statusBox.classList.add("hidden"); }
+  function initTheme() {
+    let saved = "light";
+    try { saved = localStorage.getItem("ssc_grammar_theme") || "light"; } catch (_) {}
+    document.documentElement.setAttribute("data-theme", saved);
+    dom.themeToggleBtn.textContent = saved === "dark" ? "☀️" : "🌙";
+  }
+  function toggleTheme() {
+    const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    try { localStorage.setItem("ssc_grammar_theme", next); } catch (_) {}
+    dom.themeToggleBtn.textContent = next === "dark" ? "☀️" : "🌙";
+  }
+  async function loadTopics() {
+    try {
+      const res = await fetch("data/topics.json");
+      if (!res.ok) throw new Error("topics.json লোড করা যায়নি।");
+      state.topics = await res.json();
+      if (!Array.isArray(state.topics) || !state.topics.length) throw new Error("topics.json-এ কোনো অধ্যায় পাওয়া যায়নি।");
+      renderTopicNav();
+      const requested = new URLSearchParams(window.location.search).get("topic");
+      const matched = state.topics.find(t => t.id === requested) || state.topics[0];
+      await loadTopicData(matched);
+    } catch (err) {
+      showStatus("<strong>ডাটা লোড করতে সমস্যা হয়েছে:</strong> JSON ফাইল লোড করতে ওয়েবসাইটটি GitHub Pages বা লোকাল সার্ভারে চালাও; সরাসরি file:// থেকে খুললে fetch কাজ নাও করতে পারে।");
+      console.error(err);
+    }
+  }
+  function renderTopicNav() {
+    dom.topicNav.innerHTML = "";
+    state.topics.forEach(topic => {
+      const btn = document.createElement("button");
+      btn.type = "button"; btn.className = "topic-tab" + (topic.id === state.currentTopicId ? " active" : ""); btn.textContent = topic.title;
+      btn.addEventListener("click", () => { if (topic.id !== state.currentTopicId) loadTopicData(topic); });
+      dom.topicNav.appendChild(btn);
+    });
+  }
+  async function loadTopicData(topic) {
+    try {
+      hideStatus(); state.currentTopicId = topic.id; state.activeCategory = "all"; state.activeSubtype = "all"; state.searchQuery = "";
+      dom.searchInput.value = ""; dom.clearSearchBtn.classList.add("hidden"); renderTopicNav();
+      const res = await fetch(topic.file);
+      if (!res.ok) throw new Error(topic.file + " লোড করা যায়নি।");
+      const data = await res.json();
+      if (!data.meta || !Array.isArray(data.categories) || !Array.isArray(data.definitions)) throw new Error("অধ্যায়ের JSON কাঠামো সঠিক নয়।");
+      state.topicData = data;
+      document.title = (data.meta.title || topic.title) + " — SSC বাংলা ভাষার ব্যাকরণ";
+      if (window.history && window.history.replaceState) { const url = new URL(window.location.href); url.searchParams.set("topic", topic.id); window.history.replaceState({}, "", url.toString()); }
+      renderHero(); renderDefinitions(); renderCategoryChips(); populateSubtypeDropdown(); renderExamples();
+    } catch (err) { showStatus("<strong>ত্রুটি:</strong> " + escapeHtml(err.message)); console.error(err); }
+  }
+  function renderHero() {
+    const {meta,categories,definitions} = state.topicData;
+    dom.chapterBadge.textContent = meta.chapter || ""; dom.topicTitle.textContent = meta.title || ""; dom.topicSource.textContent = meta.source || "";
+    dom.statExamples.textContent = toBnNum(getTotalExamples(meta,categories)); dom.statCategories.textContent = toBnNum(categories.length); dom.statDefinitions.textContent = toBnNum(definitions.length);
+  }
+  function renderDefinitions() {
+    dom.definitionsGrid.innerHTML = state.topicData.definitions.map(d => '<article class="def-card">' +
+      (d.type ? '<span class="def-type">' + escapeHtml(d.type) + '</span>' : '') +
+      '<h4 class="def-title">' + escapeHtml(d.title) + '</h4><p class="def-desc">' + escapeHtml(d.desc) + '</p>' +
+      (d.note ? '<p class="def-note"><strong>নোট:</strong> ' + escapeHtml(d.note) + '</p>' : '') + '</article>').join("");
+  }
+  function renderCategoryChips() {
+    const {categories,meta} = state.topicData;
+    const chips = [{key:"all",label:"সবগুলো",count:getTotalExamples(meta,categories)}, ...categories.map(cat => ({key:cat.name,label:cat.name,count:(cat.examples || []).length}))];
+    dom.categoryChips.innerHTML = "";
+    chips.forEach(item => {
+      const btn = document.createElement("button"); btn.type = "button"; btn.className = "chip" + (state.activeCategory === item.key ? " active" : "");
+      btn.innerHTML = '<span>' + escapeHtml(item.label) + '</span><span class="chip-count">' + toBnNum(item.count) + '</span>';
+      btn.addEventListener("click", () => { state.activeCategory = item.key; state.activeSubtype = "all"; renderCategoryChips(); populateSubtypeDropdown(); renderExamples(); });
+      dom.categoryChips.appendChild(btn);
+    });
+  }
+  function populateSubtypeDropdown() {
+    const cats = state.activeCategory === "all" ? state.topicData.categories : state.topicData.categories.filter(c => c.name === state.activeCategory);
+    const subtypes = []; const seen = new Set();
+    cats.forEach(cat => (cat.examples || []).forEach(ex => { if (ex.subType && !seen.has(ex.subType)) { seen.add(ex.subType); subtypes.push(ex.subType); } }));
+    dom.subtypeSelect.innerHTML = '<option value="all">সব উপ-প্রকার (' + toBnNum(subtypes.length) + ')</option>' + subtypes.map(s => '<option value="' + escapeHtml(s) + '">' + escapeHtml(s) + '</option>').join("");
+    if (!subtypes.includes(state.activeSubtype)) state.activeSubtype = "all";
+    dom.subtypeSelect.value = state.activeSubtype;
+  }
+  function renderExamples() {
+    const {categories,meta} = state.topicData; const query = state.searchQuery.trim(); const q = query.toLocaleLowerCase("bn");
+    const wordLabel = meta.wordLabel || "সমস্ত পদ"; const analysisLabel = meta.analysisLabel || "ব্যাসবাক্য";
+    let totalShown = 0; const htmlParts = [];
+    categories.forEach(cat => {
+      if (state.activeCategory !== "all" && cat.name !== state.activeCategory) return;
+      const matched = (cat.examples || []).filter(ex => {
+        if (state.activeSubtype !== "all" && ex.subType !== state.activeSubtype) return false;
+        if (!q) return true;
+        return [ex.word,ex.analysis,ex.subType,ex.rule,ex.note].some(v => v && String(v).toLocaleLowerCase("bn").includes(q));
+      });
+      if (!matched.length) return; totalShown += matched.length;
+      const subMap = new Map();
+      matched.forEach(ex => { const key = ex.subType || "সাধারণ"; if (!subMap.has(key)) subMap.set(key, []); subMap.get(key).push(ex); });
+      const subBlocks = [];
+      subMap.forEach((items,subName) => {
+        const rows = items.map((item,idx) => '<tr><td class="col-sl">' + toBnNum(idx+1) + '</td><td class="col-word">' + highlightText(item.word,query) + '</td><td class="col-analysis"><span class="answer-text" title="উত্তর দেখতে/লুকাতে ক্লিক করুন">' + highlightText(item.analysis,query) + '</span></td><td class="col-rule">' + highlightText(item.rule || "",query) + '</td><td class="col-note">' + (item.note ? '<span class="note-pill">' + highlightText(item.note,query) + '</span>' : '') + '</td></tr>').join("");
+        subBlocks.push('<div class="subtype-group"><div class="subtype-bar"><span class="subtype-name">' + highlightText(subName,query) + ' (' + toBnNum(items.length) + ')</span></div><div class="table-wrap"><table class="examples-table"><thead><tr><th class="col-sl">ক্রম</th><th class="col-word">' + escapeHtml(wordLabel) + '</th><th class="col-analysis">' + escapeHtml(analysisLabel) + '</th><th class="col-rule">নিয়ম / চেনার সূত্র</th><th class="col-note">বিশেষ নোট</th></tr></thead><tbody>' + rows + '</tbody></table></div></div>');
+      });
+      htmlParts.push('<section class="category-block"><div class="category-head"><div><h3 class="category-title">' + escapeHtml(cat.title || cat.name) + '</h3><p class="category-rule">' + escapeHtml(cat.rule || "") + '</p></div><div class="category-badges">' + (cat.meaning ? '<span class="meta-badge">' + escapeHtml(cat.meaning) + '</span>' : '') + '<span class="meta-badge">' + toBnNum(matched.length) + 'টি উদাহরণ</span></div></div>' + subBlocks.join("") + '</section>');
+    });
+    dom.resultsCount.textContent = 'দেখানো হচ্ছে: ' + toBnNum(totalShown) + 'টি উদাহরণ (মোট ' + toBnNum(getTotalExamples(meta,categories)) + 'টির মধ্যে)';
+    dom.examplesContainer.innerHTML = totalShown === 0 ? '<div class="empty-state"><p><strong>কোনো উদাহরণ পাওয়া যায়নি।</strong></p><p>অন্য কোনো শব্দ দিয়ে সার্চ করুন অথবা ফিল্টার রিসেট করুন।</p></div>' : htmlParts.join("");
+  }
+  function bindEvents() {
+    dom.searchInput.addEventListener("input", e => { state.searchQuery = e.target.value; dom.clearSearchBtn.classList.toggle("hidden", !state.searchQuery); renderExamples(); });
+    dom.clearSearchBtn.addEventListener("click", () => { state.searchQuery = ""; dom.searchInput.value = ""; dom.clearSearchBtn.classList.add("hidden"); dom.searchInput.focus(); renderExamples(); });
+    dom.subtypeSelect.addEventListener("change", e => { state.activeSubtype = e.target.value; renderExamples(); });
+    dom.toggleDefsBtn.addEventListener("click", () => { state.defsExpanded = !state.defsExpanded; dom.definitionsGrid.classList.toggle("hidden", !state.defsExpanded); dom.toggleDefsBtn.textContent = state.defsExpanded ? "সংকুচিত করুন ▲" : "বিস্তারিত দেখুন ▼"; dom.toggleDefsBtn.setAttribute("aria-expanded", String(state.defsExpanded)); });
+    dom.practiceToggleBtn.addEventListener("click", () => { state.practiceMode = !state.practiceMode; document.body.classList.toggle("practice-mode",state.practiceMode); dom.practiceToggleBtn.classList.toggle("active",state.practiceMode); dom.practiceToggleBtn.setAttribute("aria-pressed",String(state.practiceMode)); dom.practiceToggleLabel.textContent = state.practiceMode ? "প্র্যাকটিস চালু" : "প্র্যাকটিস মোড"; dom.practiceHint.classList.toggle("hidden",!state.practiceMode); document.querySelectorAll(".answer-text.revealed").forEach(el => el.classList.remove("revealed")); });
+    dom.examplesContainer.addEventListener("click", e => { if (!state.practiceMode) return; const target = e.target.closest(".answer-text"); if (target) target.classList.toggle("revealed"); });
+    dom.printBtn.addEventListener("click", () => window.print()); dom.themeToggleBtn.addEventListener("click",toggleTheme);
+    window.addEventListener("scroll", () => dom.backToTopBtn.classList.toggle("hidden",window.scrollY < 350));
+    dom.backToTopBtn.addEventListener("click", () => window.scrollTo({top:0,behavior:"smooth"}));
+  }
+  initTheme(); bindEvents(); loadTopics();
+})();
