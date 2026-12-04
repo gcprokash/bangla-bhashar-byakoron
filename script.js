@@ -193,7 +193,8 @@
     dom.resultsCount.textContent = 'দেখানো হচ্ছে: ' + toBnNum(totalShown) + 'টি উদাহরণ (মোট ' + toBnNum(getTotalExamples(meta,categories)) + 'টির মধ্যে)';
     dom.examplesContainer.innerHTML = totalShown === 0 ? '<div class="empty-state"><p><strong>কোনো উদাহরণ পাওয়া যায়নি।</strong></p><p>অন্য কোনো শব্দ দিয়ে সার্চ করুন অথবা ফিল্টার রিসেট করুন।</p></div>' : htmlParts.join("");
   }
-  function bindEvents() {\n    const siteHeader = document.querySelector(".site-header");\n    const updateHeaderState = () => siteHeader && siteHeader.classList.toggle("is-scrolled", window.scrollY > 28);\n    updateHeaderState();\n    window.addEventListener("scroll", updateHeaderState, { passive: true });
+  function bindEvents() {
+    const siteHeader = document.querySelector(".site-header");\n    const updateHeaderState = () => siteHeader && siteHeader.classList.toggle("is-scrolled", window.scrollY > 28);\n    updateHeaderState();\n    window.addEventListener("scroll", updateHeaderState, { passive: true });
     dom.searchInput.addEventListener("input", e => { state.searchQuery = e.target.value; dom.clearSearchBtn.classList.toggle("hidden", !state.searchQuery); renderExamples(); });
     dom.clearSearchBtn.addEventListener("click", () => { state.searchQuery = ""; dom.searchInput.value = ""; dom.clearSearchBtn.classList.add("hidden"); dom.searchInput.focus(); renderExamples(); });
     dom.subtypeSelect.addEventListener("change", e => { state.activeSubtype = e.target.value; renderExamples(); });
