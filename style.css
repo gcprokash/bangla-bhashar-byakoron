@@ -109,3 +109,18 @@
 .category-content-hidden{display:none!important}
 @media(max-width:680px){.category-button-row{display:flex;flex-direction:column;align-items:stretch;width:100%}.category-button-row button{width:100%}}
 @media print{.category-collapse-btn{display:none!important}.category-content-hidden{display:block!important}}
+
+
+/* Click-to-copy interaction for example rows and cards */
+.copyable-example{cursor:pointer;transition:background-color .15s,box-shadow .15s}
+.copyable-example:hover{background:var(--primary-soft)!important}
+.copyable-example:active{box-shadow:inset 0 0 0 2px var(--primary)}
+.copyable-example:focus-visible{outline:2px solid var(--primary);outline-offset:-2px}
+.copyable-example::after{content:"কপি করতে ক্লিক করুন";display:block;font-size:.7rem;font-weight:500;color:var(--primary);opacity:0;transition:opacity .15s;pointer-events:none}
+.examples-table .copyable-example:hover::after{content:"";display:none}
+.mobile-example-card.copyable-example::after{margin-top:7px;opacity:.65}
+.mobile-example-card.copyable-example:hover::after{opacity:1}
+.copy-toast{position:fixed;left:50%;bottom:24px;z-index:1000;transform:translate(-50%,12px);padding:8px 16px;border-radius:999px;background:#173f55;color:#fff;font:600 .9rem "Hind Siliguri",sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.2);opacity:0;pointer-events:none;transition:opacity .18s,transform .18s}
+.copy-toast.visible{opacity:1;transform:translate(-50%,0)}
+@media(hover:hover){.examples-table tbody tr.copyable-example:hover{background:var(--primary-soft)}}
+@media print{.copyable-example{cursor:default!important}.copyable-example::after,.copy-toast{display:none!important}}
