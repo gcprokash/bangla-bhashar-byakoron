@@ -25,6 +25,22 @@
     const escapedQuery = query.replace(/[.*+?^\u0024{}()|[\]\\]/g, "\\$&");
     return safe.replace(new RegExp("(" + escapedQuery + ")", "gi"), "<mark>$1</mark>");
   }
+  let copyToastTimer;
+  function showCopyToast(message) {
+    let toast = document.getElementById("copyToast");
+    if (!toast) {
+      toast = document.createElement("div");
+      toast.id = "copyToast";
+      toast.className = "copy-toast";
+      toast.setAttribute("role", "status");
+      toast.setAttribute("aria-live", "polite");
+      document.body.appendChild(toast);
+    }
+    toast.textContent = message;
+    toast.classList.add("visible");
+    clearTimeout(copyToastTimer);
+    copyToastTimer = setTimeout(() => toast.classList.remove("visible"), 1600);
+  }
   function showStatus(msg) { dom.statusBox.innerHTML = msg; dom.statusBox.classList.remove("hidden"); }
   function hideStatus() { dom.statusBox.classList.add("hidden"); }
   function initTheme() {
@@ -126,8 +142,14 @@
       const allSubtypes = [...new Set((cat.examples || []).map(ex => ex.subType || "সাধারণ"))];
       const subtypeLabelMap = new Map(allSubtypes.map((name,index) => [name,bengaliSubLabels[index] || toBnNum(index+1)]));
       subMap.forEach((items,subName) => {
-        const rows = items.map((item,idx) => '<tr><td class="col-sl">' + toBnNum(idx+1) + '</td><td class="col-word">' + highlightText(item.word,query) + '</td><td class="col-analysis"><span class="answer-text">' + highlightText(item.analysis,query) + '</span></td><td class="col-rule">' + highlightText(item.rule || "",query) + '</td><td class="col-note">' + (item.note ? '<span class="note-pill">' + highlightText(item.note,query) + '</span>' : '') + '</td></tr>').join("");
-        const mobileCards = items.map((item,idx) => '<article class="mobile-example-card"><h4 class="mobile-example-word">' + toBnNum(idx+1) + '. ' + highlightText(item.word,query) + '</h4><div class="mobile-example-field"><span class="mobile-example-label">' + escapeHtml(analysisLabel) + '</span><span class="mobile-example-value answer-text">' + highlightText(item.analysis,query) + '</span></div>' + (item.rule ? '<div class="mobile-example-field"><span class="mobile-example-label">নিয়ম / চেনার সূত্র</span><span class="mobile-example-value">' + highlightText(item.rule,query) + '</span></div>' : '') + (item.note ? '<div class="mobile-example-field"><span class="mobile-example-label">বিশেষ নোট</span><span class="mobile-example-note">' + highlightText(item.note,query) + '</span></div>' : '') + '</article>').join("");
+        const rows = items.map((item,idx) => {
+          const copyPayload = [item.word, analysisLabel + ": " + item.analysis, item.rule ? "নিয়ম / চেনার সূত্র: " + item.rule : "", item.note ? "বিশেষ নোট: " + item.note : ""].filter(Boolean).join("\\n");
+          return '<tr class="copyable-example" data-copy-content="' + escapeHtml(copyPayload) + '" title="কপি করতে ক্লিক করুন"><td class="col-sl">' + toBnNum(idx+1) + '</td><td class="col-word">' + highlightText(item.word,query) + '</td><td class="col-analysis"><span class="answer-text">' + highlightText(item.analysis,query) + '</span></td><td class="col-rule">' + highlightText(item.rule || "",query) + '</td><td class="col-note">' + (item.note ? '<span class="note-pill">' + highlightText(item.note,query) + '</span>' : '') + '</td></tr>';
+        }).join("");
+        const mobileCards = items.map((item,idx) => {
+          const copyPayload = [item.word, analysisLabel + ": " + item.analysis, item.rule ? "নিয়ম / চেনার সূত্র: " + item.rule : "", item.note ? "বিশেষ নোট: " + item.note : ""].filter(Boolean).join("\\n");
+          return '<article class="mobile-example-card copyable-example" data-copy-content="' + escapeHtml(copyPayload) + '" title="কপি করতে ট্যাপ করুন"><h4 class="mobile-example-word">' + toBnNum(idx+1) + '. ' + highlightText(item.word,query) + '</h4><div class="mobile-example-field"><span class="mobile-example-label">' + escapeHtml(analysisLabel) + '</span><span class="mobile-example-value answer-text">' + highlightText(item.analysis,query) + '</span></div>' + (item.rule ? '<div class="mobile-example-field"><span class="mobile-example-label">নিয়ম / চেনার সূত্র</span><span class="mobile-example-value">' + highlightText(item.rule,query) + '</span></div>' : '') + (item.note ? '<div class="mobile-example-field"><span class="mobile-example-label">বিশেষ নোট</span><span class="mobile-example-note">' + highlightText(item.note,query) + '</span></div>' : '') + '</article>';
+        }).join("");
         subBlocks.push('<div class="subtype-group"><div class="subtype-bar"><span class="subtype-name">' + subtypeLabelMap.get(subName) + '. ' + highlightText(subName,query) + ' (' + toBnNum(items.length) + ')</span></div><div class="table-wrap"><table class="examples-table"><thead><tr><th class="col-sl">ক্রম</th><th class="col-word">' + escapeHtml(wordLabel) + '</th><th class="col-analysis">' + escapeHtml(analysisLabel) + '</th><th class="col-rule">নিয়ম / চেনার সূত্র</th><th class="col-note">বিশেষ নোট</th></tr></thead><tbody>' + rows + '</tbody></table></div><div class="mobile-example-list">' + mobileCards + '</div></div>');
       });
       htmlParts.push('<section class="category-block"><div class="category-head"><div class="category-heading"><h3 class="category-title">' + escapeHtml(cat.title || cat.name) + '</h3><p class="category-rule">' + escapeHtml(cat.rule || "") + '</p></div><div class="category-actions"><div class="category-badges">' + (cat.meaning ? '<span class="meta-badge">' + escapeHtml(cat.meaning) + '</span>' : '') + '<span class="meta-badge">' + toBnNum(matched.length) + 'টি উদাহরণ</span></div><div class="category-button-row"><button type="button" class="category-practice-btn no-print" aria-pressed="false">প্র্যাকটিস মোড</button></div></div></div><div class="category-content">' + subBlocks.join("") + '</div></section>');
@@ -140,7 +162,7 @@
     dom.clearSearchBtn.addEventListener("click", () => { state.searchQuery = ""; dom.searchInput.value = ""; dom.clearSearchBtn.classList.add("hidden"); dom.searchInput.focus(); renderExamples(); });
     dom.subtypeSelect.addEventListener("change", e => { state.activeSubtype = e.target.value; renderExamples(); });
     dom.toggleDefsBtn.addEventListener("click", () => { state.defsExpanded = !state.defsExpanded; dom.definitionsGrid.classList.toggle("hidden", !state.defsExpanded); dom.toggleDefsBtn.textContent = state.defsExpanded ? "সংকুচিত করুন ▲" : "বিস্তারিত দেখুন ▼"; dom.toggleDefsBtn.setAttribute("aria-expanded", String(state.defsExpanded)); });
-    dom.examplesContainer.addEventListener("click", e => {
+    dom.examplesContainer.addEventListener("click", async e => {
       const practiceButton = e.target.closest(".category-practice-btn");
       if (practiceButton) {
         const category = practiceButton.closest(".category-block");
@@ -149,6 +171,31 @@
         practiceButton.textContent = active ? "উত্তর দেখুন" : "প্র্যাকটিস মোড";
         practiceButton.setAttribute("aria-pressed", String(active));
         return;
+      }
+      if (e.target.closest("button, a, input, select, textarea")) return;
+      const example = e.target.closest(".copyable-example");
+      if (!example) return;
+      const textToCopy = example.getAttribute("data-copy-content");
+      if (!textToCopy) return;
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(textToCopy);
+        } else {
+          const temp = document.createElement("textarea");
+          temp.value = textToCopy;
+          temp.setAttribute("readonly", "");
+          temp.style.position = "fixed";
+          temp.style.opacity = "0";
+          document.body.appendChild(temp);
+          temp.select();
+          const copied = document.execCommand("copy");
+          temp.remove();
+          if (!copied) throw new Error("Copy command failed");
+        }
+        showCopyToast("কপি হয়েছে");
+      } catch (err) {
+        showCopyToast("কপি করা যায়নি");
+        console.error("Copy failed:", err);
       }
     });
     dom.printBtn.addEventListener("click", () => window.print()); dom.themeToggleBtn.addEventListener("click",toggleTheme);
