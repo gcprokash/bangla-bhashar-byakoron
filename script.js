@@ -197,8 +197,15 @@
   function bindEvents() {
     const siteHeader = document.querySelector(".site-header");
     const updateHeaderState = () => siteHeader && siteHeader.classList.toggle("is-scrolled", window.scrollY > 28);
-    updateHeaderState();
-    window.addEventListener("scroll", updateHeaderState, { passive: true });
+    const updateReadingProgress = () => {
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = scrollable > 0 ? Math.min(100, Math.max(0, (window.scrollY / scrollable) * 100)) : 0;
+      if (dom.footerProgressFill) dom.footerProgressFill.style.width = progress.toFixed(1) + "%";
+      if (dom.footerProgressText) dom.footerProgressText.textContent = toBnNum(Math.round(progress)) + "%";
+    };
+    updateHeaderState(); updateReadingProgress();
+    window.addEventListener("scroll", () => { updateHeaderState(); updateReadingProgress(); }, { passive: true });
+    window.addEventListener("resize", updateReadingProgress, { passive: true });
     dom.searchInput.addEventListener("input", e => { state.searchQuery = e.target.value; dom.clearSearchBtn.classList.toggle("hidden", !state.searchQuery); renderExamples(); });
     dom.clearSearchBtn.addEventListener("click", () => { state.searchQuery = ""; dom.searchInput.value = ""; dom.clearSearchBtn.classList.add("hidden"); dom.searchInput.focus(); renderExamples(); });
     dom.subtypeSelect.addEventListener("change", e => { state.activeSubtype = e.target.value; renderExamples(); });
