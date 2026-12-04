@@ -33,5 +33,12 @@
     "chapter": "চতুর্থ অধ্যায়, সপ্তম পরিচ্ছেদ",
     "file": "data/karok.json",
     "count": 154
+  },
+  {
+    "id": "ek_kothay_prokash",
+    "title": "এক কথায় প্রকাশ (বাক্য সংক্ষেপণ)",
+    "chapter": "পঞ্চম অধ্যায়, প্রথম পরিচ্ছেদ",
+    "file": "data/ek_kothay_prokash.json",
+    "count": 101
   }
 ]
