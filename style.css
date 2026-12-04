@@ -194,3 +194,96 @@
 .footer-progress-label strong{color:var(--primary);font-variant-numeric:tabular-nums}
 @media(max-width:680px){.footer-bottom{grid-template-columns:1fr auto;column-gap:8px}.footer-current-topic{grid-column:1/-1}.footer-progress-label{grid-column:1;padding-left:0;border-left:0}.footer-copyright{grid-column:1;grid-row:3}.footer-top-btn{grid-column:2;grid-row:2/4;align-self:center}}
 @media(prefers-reduced-motion:reduce){.footer-reading-progress span{transition:none}}
+
+/* Mobile category header: stack content to avoid squeezed title and narrow rule text */
+@media (max-width: 680px) {
+  .category-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 10px;
+    padding: 14px 14px 13px;
+  }
+  .category-heading {
+    width: 100%;
+    min-width: 0;
+    flex: initial;
+  }
+  .category-title {
+    font-size: 1.12rem;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+  .category-rule {
+    margin-top: 5px;
+    font-size: .9rem;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+  }
+  .category-actions {
+    width: 100%;
+    min-width: 0;
+    align-items: stretch;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 9px;
+  }
+  .category-badges {
+    width: 100%;
+    justify-content: flex-start;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .meta-badge {
+    max-width: 100%;
+    white-space: normal;
+    line-height: 1.4;
+    padding: 4px 10px;
+  }
+  .category-button-row {
+    width: 100%;
+    align-items: stretch;
+  }
+  .category-practice-btn {
+    width: 100%;
+    min-height: 40px;
+    border-radius: 10px;
+    font-size: .9rem;
+  }
+  .subtype-bar {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .subtype-name {
+    line-height: 1.45;
+  }
+  .subtype-rule {
+    line-height: 1.5;
+  }
+  .mobile-example-list {
+    padding: 10px 11px 12px;
+    gap: 10px;
+  }
+  .mobile-example-card {
+    padding: 13px 14px;
+    border-radius: 12px;
+  }
+  .mobile-example-word {
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+  .mobile-example-field {
+    padding-top: 8px;
+    margin-top: 8px;
+  }
+  .mobile-example-value {
+    font-size: .94rem;
+    line-height: 1.65;
+  }
+}
+@media (max-width: 380px) {
+  .category-head { padding-left: 12px; padding-right: 12px; }
+  .category-title { font-size: 1.04rem; }
+  .meta-badge { font-size: .74rem; }
+}
