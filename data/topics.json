@@ -26,5 +26,12 @@
     "chapter": "পঞ্চম অধ্যায়, দ্বিতীয় পরিচ্ছেদ",
     "file": "data/shobdartho.json",
     "count": 243
+  },
+  {
+    "id": "karok",
+    "title": "কারক ও বিভক্তি (সম্বন্ধ ও সম্বোধন পদসহ)",
+    "chapter": "চতুর্থ অধ্যায়, সপ্তম পরিচ্ছেদ",
+    "file": "data/karok.json",
+    "count": 154
   }
 ]
