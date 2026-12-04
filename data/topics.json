@@ -19,5 +19,12 @@
     "chapter": "পঞ্চম অধ্যায়, দ্বিতীয় পরিচ্ছেদ",
     "file": "data/bagdhara.json",
     "count": 219
+  },
+  {
+    "id": "shobdartho",
+    "title": "সমার্থক, বিভিন্নার্থক ও বিপরীতার্থক শব্দ",
+    "chapter": "পঞ্চম অধ্যায়, দ্বিতীয় পরিচ্ছেদ",
+    "file": "data/shobdartho.json",
+    "count": 243
   }
 ]
