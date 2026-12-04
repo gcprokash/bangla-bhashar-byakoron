@@ -6,7 +6,7 @@
     topicNav: document.getElementById("topicNav"), footerTopic: document.getElementById("footerTopic"), footerYear: document.getElementById("footerYear"), footerTopBtn: document.getElementById("footerTopBtn"), statusBox: document.getElementById("statusBox"), chapterBadge: document.getElementById("chapterBadge"), topicTitle: document.getElementById("topicTitle"), topicSource: document.getElementById("topicSource"),
     statExamples: document.getElementById("statExamples"), statCategories: document.getElementById("statCategories"), statDefinitions: document.getElementById("statDefinitions"), definitionsGrid: document.getElementById("definitionsGrid"), toggleDefsBtn: document.getElementById("toggleDefsBtn"),
     searchInput: document.getElementById("searchInput"), clearSearchBtn: document.getElementById("clearSearchBtn"), subtypeSelect: document.getElementById("subtypeSelect"), categoryChips: document.getElementById("categoryChips"), resultsCount: document.getElementById("resultsCount"),
-    examplesContainer: document.getElementById("examplesContainer"), printBtn: document.getElementById("printBtn"), themeToggleBtn: document.getElementById("themeToggleBtn"), backToTopBtn: document.getElementById("backToTopBtn")
+    examplesContainer: document.getElementById("examplesContainer"), printBtn: document.getElementById("printBtn"), themeToggleBtn: document.getElementById("themeToggleBtn"), backToTopBtn: document.getElementById("backToTopBtn"), footerProgressFill: document.getElementById("footerProgressFill"), footerProgressText: document.getElementById("footerProgressText")
   };
   const BN_DIGITS = ["০","১","২","৩","৪","৫","৬","৭","৮","৯"];
   function toBnNum(num) { return String(num).replace(/\d/g, d => BN_DIGITS[Number(d)]); }
@@ -240,8 +240,19 @@
       }
     });
     dom.printBtn.addEventListener("click", () => window.print()); dom.themeToggleBtn.addEventListener("click",toggleTheme);
-    window.addEventListener("scroll", () => dom.backToTopBtn.classList.toggle("hidden",window.scrollY < 350));
-    dom.backToTopBtn.addEventListener("click", () => window.scrollTo({top:0,behavior:"smooth"}));
+    const updateFooterProgress = () => {
+          const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+          const percent = Math.min(100, Math.max(0, Math.round((window.scrollY / maxScroll) * 100)));
+          if (dom.footerProgressFill) dom.footerProgressFill.style.width = percent + "%";
+          if (dom.footerProgressText) dom.footerProgressText.textContent = toBnNum(percent) + "%";
+          const footer = document.querySelector(".site-footer");
+          const footerIsVisible = footer && footer.getBoundingClientRect().top < window.innerHeight;
+          dom.backToTopBtn.classList.toggle("hidden", window.scrollY < 350 || footerIsVisible);
+        };
+        updateFooterProgress();
+        window.addEventListener("scroll", updateFooterProgress, { passive: true });
+        window.addEventListener("resize", updateFooterProgress);
+        dom.backToTopBtn.addEventListener("click", () => window.scrollTo({top:0,behavior:"smooth"}));
     if (dom.footerTopBtn) dom.footerTopBtn.addEventListener("click", () => window.scrollTo({top:0,behavior:"smooth"}));
   }
   if (dom.footerYear) dom.footerYear.textContent = new Date().getFullYear();
