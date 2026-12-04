@@ -57,7 +57,7 @@
   }
   function setMeta(selector, attribute, value) {
     let el = document.head.querySelector(selector);
-    if (!el) { el = document.createElement("meta"); const parts = selector.match(/\\[(name|property)=["']([^"']+)["']\\]/); if (parts) el.setAttribute(parts[1], parts[2]); document.head.appendChild(el); }
+    if (!el) { el = document.createElement("meta"); const parts = selector.match(/\[(name|property)="([^"]+)"\]/); if (parts) el.setAttribute(parts[1], parts[2]); document.head.appendChild(el); }
     el.setAttribute(attribute, value);
   }
   function updateSeoMetadata(meta, topic) {
