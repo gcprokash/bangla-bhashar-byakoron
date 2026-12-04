@@ -101,3 +101,11 @@
 .category-block.category-practice-mode .answer-text{filter:blur(6px);background:var(--primary-soft);border-radius:5px;user-select:none}
 @media(max-width:680px){.category-head{align-items:flex-start}.category-actions{align-items:flex-end;flex-direction:column}.category-badges{justify-content:flex-end}.category-practice-btn{font-size:.8rem;padding:5px 11px}}
 @media print{.category-practice-btn{display:none!important}.category-block.category-practice-mode .answer-text{filter:none!important;background:transparent!important}}
+
+/* Independent show/hide-all control for each category */
+.category-button-row{display:flex;align-items:center;justify-content:flex-end;gap:7px;flex-wrap:wrap}
+.category-collapse-btn{display:inline-flex;align-items:center;justify-content:center;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--text);font:600 .82rem "Hind Siliguri",sans-serif;white-space:nowrap;cursor:pointer}
+.category-collapse-btn:hover{border-color:var(--primary);color:var(--primary);background:var(--primary-soft)}
+.category-content-hidden{display:none!important}
+@media(max-width:680px){.category-button-row{display:flex;flex-direction:column;align-items:stretch;width:100%}.category-button-row button{width:100%}}
+@media print{.category-collapse-btn{display:none!important}.category-content-hidden{display:block!important}}
