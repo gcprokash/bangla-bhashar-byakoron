@@ -85,3 +85,9 @@
 .mobile-example-field .answer-toggle{margin-left:0;display:flex;width:max-content}
 @media(max-width:680px){.col-analysis .answer-toggle{display:none}}
 @media print{.answer-toggle{display:none!important}.answer-text.practice-hidden{filter:none!important;background:transparent!important}}
+
+/* Keep the per-example practice action visible beside each item */
+.col-word .answer-toggle{display:inline-flex;margin:4px 0 0 6px}
+.mobile-example-word .answer-toggle{vertical-align:middle;margin:0 0 0 5px;font-size:.72rem}
+.answer-text.practice-hidden{filter:blur(6px);background:var(--primary-soft);border-radius:5px;user-select:none}
+@media(max-width:680px){.col-word .answer-toggle{display:none}}
