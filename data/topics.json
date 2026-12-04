@@ -5,5 +5,12 @@
     "chapter": "তৃতীয় অধ্যায়, ষষ্ঠ পরিচ্ছেদ",
     "file": "data/somas.json",
     "count": 0
+  },
+  {
+    "id": "sondhi",
+    "title": "সন্ধি",
+    "chapter": "দ্বিতীয় অধ্যায়, চতুর্থ পরিচ্ছেদ",
+    "file": "data/sondhi.json",
+    "count": 361
   }
 ]
