@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SSC বাংলা ভাষার ব্যাকরণ — ডিজিটাল রিভিশন শীট</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header no-print">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-badge">ব্যাকরণ</div>
+        <div>
+          <h1 class="brand-title">SSC বাংলা ভাষার ব্যাকরণ</h1>
+          <p class="brand-sub">সংজ্ঞা, প্রকারভেদ ও বোর্ড বইয়ের উদাহরণ</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="practiceToggleBtn" class="btn btn-outline" type="button" aria-pressed="false"><span>👁️</span><span id="practiceToggleLabel">প্র্যাকটিস মোড</span></button>
+        <button id="printBtn" class="btn btn-primary" type="button"><span>🖨️</span><span>প্রিন্ট / PDF</span></button>
+        <button id="themeToggleBtn" class="btn btn-icon-only" type="button" title="ডার্ক/লাইট মোড" aria-label="থিম পরিবর্তন">🌙</button>
+      </div>
+    </div>
+    <nav class="topic-nav" aria-label="অধ্যায় তালিকা"><div class="container topic-nav-inner" id="topicNav"></div></nav>
+  </header>
+  <main class="container main-content">
+    <div id="statusBox" class="status-box hidden" role="alert"></div>
+    <section class="topic-hero" id="topicHero">
+      <div class="hero-top">
+        <div><span class="chapter-badge" id="chapterBadge">লোড হচ্ছে...</span><h2 class="topic-title" id="topicTitle">সমাস</h2><p class="topic-source" id="topicSource"></p></div>
+        <div class="hero-stats">
+          <div class="stat-pill"><strong id="statExamples">0</strong><span>মোট উদাহরণ</span></div>
+          <div class="stat-pill"><strong id="statCategories">0</strong><span>মূল প্রকার</span></div>
+          <div class="stat-pill"><strong id="statDefinitions">0</strong><span>সংজ্ঞা ও পরিভাষা</span></div>
+        </div>
+      </div>
+    </section>
+    <section class="card section-block" id="definitionsSection">
+      <div class="section-header">
+        <div><h3 class="section-title">সংজ্ঞা, পরিভাষা ও মূল প্রকারভেদ</h3><p class="section-desc">একনজরে বোর্ড বইয়ের গুরুত্বপূর্ণ সংজ্ঞা ও চেনার উপায়</p></div>
+        <button id="toggleDefsBtn" class="btn btn-ghost no-print" type="button" aria-expanded="true">সংকুচিত করুন ▲</button>
+      </div>
+      <div id="definitionsGrid" class="definitions-grid"></div>
+    </section>
+    <section class="controls-bar no-print" id="controlsBar">
+      <div class="search-row">
+        <div class="search-wrap"><span class="search-icon">🔍</span><input type="search" id="searchInput" class="search-input" placeholder="শব্দ, ব্যাসবাক্য বা উপ-প্রকার খুঁজুন..." autocomplete="off" /><button id="clearSearchBtn" class="clear-search hidden" type="button" aria-label="সার্চ মুছুন">✕</button></div>
+        <select id="subtypeSelect" class="subtype-select" aria-label="উপ-প্রকার ফিল্টার"><option value="all">সব উপ-প্রকার</option></select>
+      </div>
+      <div class="chips-row" id="categoryChips" role="tablist" aria-label="মূল প্রকার ফিল্টার"></div>
+      <div class="results-meta"><span id="resultsCount">দেখানো হচ্ছে: ০টি উদাহরণ</span><span id="practiceHint" class="practice-hint hidden">প্র্যাকটিস মোড চালু: ঝাপসা উত্তরে ক্লিক করে উত্তর দেখুন।</span></div>
+    </section>
+    <section id="examplesContainer" class="examples-container"></section>
+  </main>
+  <button id="backToTopBtn" class="back-to-top no-print hidden" type="button" aria-label="ওপরে যান">↑</button>
+  <footer class="site-footer"><div class="container footer-inner"><p>SSC বাংলা ভাষার ব্যাকরণ — ডিজিটাল রিভিশন শীট</p><p class="footer-sub no-print">নতুন অধ্যায় যোগ করতে data/ ফোল্ডারে JSON ফাইল ও topics.json আপডেট করুন।</p></div></footer>
+  <script src="script.js"></script>
+</body>
+</html>
