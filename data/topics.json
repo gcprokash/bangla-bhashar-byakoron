@@ -47,5 +47,12 @@
     "chapter": "তৃতীয় অধ্যায়, সপ্তম পরিচ্ছেদ",
     "file": "data/uposorgo.json",
     "count": 116
+  },
+  {
+    "id": "bachyo",
+    "title": "বাচ্য এবং বাচ্য পরিবর্তন",
+    "chapter": "পঞ্চম অধ্যায়, তৃতীয় পরিচ্ছেদ",
+    "file": "data/bachyo.json",
+    "count": 50
   }
 ]
