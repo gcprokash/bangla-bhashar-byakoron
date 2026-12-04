@@ -55,6 +55,41 @@
     try { localStorage.setItem("ssc_grammar_theme", next); } catch (_) {}
     dom.themeToggleBtn.textContent = next === "dark" ? "☀️" : "🌙";
   }
+  function setMeta(selector, attribute, value) {
+    let el = document.head.querySelector(selector);
+    if (!el) { el = document.createElement("meta"); const parts = selector.match(/\\[(name|property)=["']([^"']+)["']\\]/); if (parts) el.setAttribute(parts[1], parts[2]); document.head.appendChild(el); }
+    el.setAttribute(attribute, value);
+  }
+  function updateSeoMetadata(meta, topic) {
+    const title = (meta.title || topic.title) + " | SSC বাংলা ভাষার ব্যাকরণ | GCP";
+    const description = "GCP-এর SSC বাংলা ভাষার ব্যাকরণে " + (meta.title || topic.title) + " অধ্যায়ের সংজ্ঞা, " +
+      toBnNum(meta.totalDefinitions || state.topicData.definitions.length) + "টি সংজ্ঞা/পরিভাষা এবং " +
+      toBnNum(getTotalExamples(meta, state.topicData.categories)) + "টি উদাহরণসহ পড়ুন ও অনুশীলন করুন।";
+    const canonical = new URL(window.location.pathname, window.location.origin);
+    canonical.searchParams.set("topic", topic.id);
+    let link = document.head.querySelector('link[rel="canonical"]');
+    if (!link) { link = document.createElement("link"); link.rel = "canonical"; document.head.appendChild(link); }
+    link.href = canonical.toString();
+    setMeta('meta[name="description"]', "content", description);
+    setMeta('meta[property="og:title"]', "content", title);
+    setMeta('meta[property="og:description"]', "content", description);
+    setMeta('meta[property="og:url"]', "content", canonical.toString());
+    setMeta('meta[name="twitter:title"]', "content", title);
+    setMeta('meta[name="twitter:description"]', "content", description);
+    let schema = document.getElementById("gcpStructuredData");
+    if (!schema) { schema = document.createElement("script"); schema.id = "gcpStructuredData"; schema.type = "application/ld+json"; document.head.appendChild(schema); }
+    schema.textContent = JSON.stringify({
+      "@context":"https://schema.org",
+      "@type":"LearningResource",
+      "name":title,
+      "description":description,
+      "inLanguage":"bn",
+      "learningResourceType":"Study guide",
+      "educationalLevel":"Secondary",
+      "provider":{"@type":"Organization","name":"GCP | GC Prokash","url":"https://gcprokash.github.io/"},
+      "url":canonical.toString()
+    });
+  }
   async function loadTopics() {
     try {
       const res = await fetch("data/topics.json");
@@ -88,7 +123,8 @@
       const data = await res.json();
       if (!data.meta || !Array.isArray(data.categories) || !Array.isArray(data.definitions)) throw new Error("অধ্যায়ের JSON কাঠামো সঠিক নয়।");
       state.topicData = data;
-      document.title = (data.meta.title || topic.title) + " — SSC বাংলা ভাষার ব্যাকরণ";
+      document.title = (data.meta.title || topic.title) + " | SSC বাংলা ভাষার ব্যাকরণ | GCP";
+      updateSeoMetadata(data.meta, topic);
       if (window.history && window.history.replaceState) { const url = new URL(window.location.href); url.searchParams.set("topic", topic.id); window.history.replaceState({}, "", url.toString()); }
       renderHero(); renderDefinitions(); renderCategoryChips(); populateSubtypeDropdown(); renderExamples();
     } catch (err) { showStatus("<strong>ত্রুটি:</strong> " + escapeHtml(err.message)); console.error(err); }
@@ -157,7 +193,7 @@
     dom.resultsCount.textContent = 'দেখানো হচ্ছে: ' + toBnNum(totalShown) + 'টি উদাহরণ (মোট ' + toBnNum(getTotalExamples(meta,categories)) + 'টির মধ্যে)';
     dom.examplesContainer.innerHTML = totalShown === 0 ? '<div class="empty-state"><p><strong>কোনো উদাহরণ পাওয়া যায়নি।</strong></p><p>অন্য কোনো শব্দ দিয়ে সার্চ করুন অথবা ফিল্টার রিসেট করুন।</p></div>' : htmlParts.join("");
   }
-  function bindEvents() {
+  function bindEvents() {\n    const siteHeader = document.querySelector(".site-header");\n    const updateHeaderState = () => siteHeader && siteHeader.classList.toggle("is-scrolled", window.scrollY > 28);\n    updateHeaderState();\n    window.addEventListener("scroll", updateHeaderState, { passive: true });
     dom.searchInput.addEventListener("input", e => { state.searchQuery = e.target.value; dom.clearSearchBtn.classList.toggle("hidden", !state.searchQuery); renderExamples(); });
     dom.clearSearchBtn.addEventListener("click", () => { state.searchQuery = ""; dom.searchInput.value = ""; dom.clearSearchBtn.classList.add("hidden"); dom.searchInput.focus(); renderExamples(); });
     dom.subtypeSelect.addEventListener("change", e => { state.activeSubtype = e.target.value; renderExamples(); });
