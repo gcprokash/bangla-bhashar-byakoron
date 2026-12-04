@@ -76,3 +76,12 @@
 }
 .stat-pill strong { letter-spacing: .01em; line-height: 1.35; }
 .chip-count { font-size: .74rem; line-height: 1.5; }
+
+
+/* Per-example practice controls */
+.answer-toggle{display:inline-flex;align-items:center;justify-content:center;margin:5px 0 0 7px;padding:3px 9px;border:1px solid var(--border);border-radius:999px;background:var(--primary-soft);color:var(--primary);font:600 .76rem "Hind Siliguri",sans-serif;cursor:pointer;white-space:nowrap}
+.answer-toggle:hover{border-color:var(--primary);filter:brightness(.97)}
+.answer-text.practice-hidden{filter:blur(6px);background:var(--primary-soft);border-radius:5px;user-select:none}
+.mobile-example-field .answer-toggle{margin-left:0;display:flex;width:max-content}
+@media(max-width:680px){.col-analysis .answer-toggle{display:none}}
+@media print{.answer-toggle{display:none!important}.answer-text.practice-hidden{filter:none!important;background:transparent!important}}
