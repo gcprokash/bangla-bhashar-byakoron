@@ -54,5 +54,12 @@
     "chapter": "পঞ্চম অধ্যায়, তৃতীয় পরিচ্ছেদ",
     "file": "data/bachyo.json",
     "count": 50
+  },
+  {
+    "id": "purush_stri",
+    "title": "পুরুষ ও স্ত্রীবাচক শব্দ",
+    "chapter": "তৃতীয় অধ্যায়, প্রথম পরিচ্ছেদ",
+    "file": "data/purush_stri.json",
+    "count": 177
   }
 ]
