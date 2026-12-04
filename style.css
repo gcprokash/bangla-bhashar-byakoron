@@ -91,3 +91,13 @@
 .mobile-example-word .answer-toggle{vertical-align:middle;margin:0 0 0 5px;font-size:.72rem}
 .answer-text.practice-hidden{filter:blur(6px);background:var(--primary-soft);border-radius:5px;user-select:none}
 @media(max-width:680px){.col-word .answer-toggle{display:none}}
+
+
+/* Category-level practice mode */
+.category-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.category-heading{min-width:0;flex:1}
+.category-practice-btn{display:inline-flex;align-items:center;justify-content:center;padding:6px 13px;border:1px solid var(--primary);border-radius:999px;background:var(--surface);color:var(--primary);font:600 .84rem "Hind Siliguri",sans-serif;white-space:nowrap;cursor:pointer;transition:background .18s,color .18s}
+.category-practice-btn:hover,.category-block.category-practice-mode .category-practice-btn{background:var(--primary);color:#fff}
+.category-block.category-practice-mode .answer-text{filter:blur(6px);background:var(--primary-soft);border-radius:5px;user-select:none}
+@media(max-width:680px){.category-head{align-items:flex-start}.category-actions{align-items:flex-end;flex-direction:column}.category-badges{justify-content:flex-end}.category-practice-btn{font-size:.8rem;padding:5px 11px}}
+@media print{.category-practice-btn{display:none!important}.category-block.category-practice-mode .answer-text{filter:none!important;background:transparent!important}}
