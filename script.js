@@ -127,7 +127,7 @@
         const mobileCards = items.map((item,idx) => '<article class="mobile-example-card"><h4 class="mobile-example-word">' + toBnNum(idx+1) + '. ' + highlightText(item.word,query) + '</h4><div class="mobile-example-field"><span class="mobile-example-label">' + escapeHtml(analysisLabel) + '</span><span class="mobile-example-value answer-text">' + highlightText(item.analysis,query) + '</span></div>' + (item.rule ? '<div class="mobile-example-field"><span class="mobile-example-label">নিয়ম / চেনার সূত্র</span><span class="mobile-example-value">' + highlightText(item.rule,query) + '</span></div>' : '') + (item.note ? '<div class="mobile-example-field"><span class="mobile-example-label">বিশেষ নোট</span><span class="mobile-example-note">' + highlightText(item.note,query) + '</span></div>' : '') + '</article>').join("");
         subBlocks.push('<div class="subtype-group"><div class="subtype-bar"><span class="subtype-name">' + highlightText(subName,query) + ' (' + toBnNum(items.length) + ')</span></div><div class="table-wrap"><table class="examples-table"><thead><tr><th class="col-sl">ক্রম</th><th class="col-word">' + escapeHtml(wordLabel) + '</th><th class="col-analysis">' + escapeHtml(analysisLabel) + '</th><th class="col-rule">নিয়ম / চেনার সূত্র</th><th class="col-note">বিশেষ নোট</th></tr></thead><tbody>' + rows + '</tbody></table></div><div class="mobile-example-list">' + mobileCards + '</div></div>');
       });
-      htmlParts.push('<section class="category-block"><div class="category-head"><div class="category-heading"><h3 class="category-title">' + escapeHtml(cat.title || cat.name) + '</h3><p class="category-rule">' + escapeHtml(cat.rule || "") + '</p></div><div class="category-actions"><div class="category-badges">' + (cat.meaning ? '<span class="meta-badge">' + escapeHtml(cat.meaning) + '</span>' : '') + '<span class="meta-badge">' + toBnNum(matched.length) + 'টি উদাহরণ</span></div><div class="category-button-row"><button type="button" class="category-practice-btn no-print" aria-pressed="false">প্র্যাকটিস মোড</button><button type="button" class="category-collapse-btn no-print" aria-expanded="true">সব উদাহরণ লুকাও</button></div></div></div><div class="category-content">' + subBlocks.join("") + '</div></section>');
+      htmlParts.push('<section class="category-block"><div class="category-head"><div class="category-heading"><h3 class="category-title">' + escapeHtml(cat.title || cat.name) + '</h3><p class="category-rule">' + escapeHtml(cat.rule || "") + '</p></div><div class="category-actions"><div class="category-badges">' + (cat.meaning ? '<span class="meta-badge">' + escapeHtml(cat.meaning) + '</span>' : '') + '<span class="meta-badge">' + toBnNum(matched.length) + 'টি উদাহরণ</span></div><div class="category-button-row"><button type="button" class="category-practice-btn no-print" aria-pressed="false">প্র্যাকটিস মোড</button></div></div></div><div class="category-content">' + subBlocks.join("") + '</div></section>');
     });
     dom.resultsCount.textContent = 'দেখানো হচ্ছে: ' + toBnNum(totalShown) + 'টি উদাহরণ (মোট ' + toBnNum(getTotalExamples(meta,categories)) + 'টির মধ্যে)';
     dom.examplesContainer.innerHTML = totalShown === 0 ? '<div class="empty-state"><p><strong>কোনো উদাহরণ পাওয়া যায়নি।</strong></p><p>অন্য কোনো শব্দ দিয়ে সার্চ করুন অথবা ফিল্টার রিসেট করুন।</p></div>' : htmlParts.join("");
@@ -138,16 +138,6 @@
     dom.subtypeSelect.addEventListener("change", e => { state.activeSubtype = e.target.value; renderExamples(); });
     dom.toggleDefsBtn.addEventListener("click", () => { state.defsExpanded = !state.defsExpanded; dom.definitionsGrid.classList.toggle("hidden", !state.defsExpanded); dom.toggleDefsBtn.textContent = state.defsExpanded ? "সংকুচিত করুন ▲" : "বিস্তারিত দেখুন ▼"; dom.toggleDefsBtn.setAttribute("aria-expanded", String(state.defsExpanded)); });
     dom.examplesContainer.addEventListener("click", e => {
-      const collapseButton = e.target.closest(".category-collapse-btn");
-      if (collapseButton) {
-        const category = collapseButton.closest(".category-block");
-        const content = category && category.querySelector(".category-content");
-        if (!content) return;
-        const collapsed = content.classList.toggle("category-content-hidden");
-        collapseButton.textContent = collapsed ? "সব উদাহরণ দেখাও" : "সব উদাহরণ লুকাও";
-        collapseButton.setAttribute("aria-expanded", String(!collapsed));
-        return;
-      }
       const practiceButton = e.target.closest(".category-practice-btn");
       if (practiceButton) {
         const category = practiceButton.closest(".category-block");
