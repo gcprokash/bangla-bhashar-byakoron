@@ -40,5 +40,12 @@
     "chapter": "পঞ্চম অধ্যায়, প্রথম পরিচ্ছেদ",
     "file": "data/ek_kothay_prokash.json",
     "count": 101
+  },
+  {
+    "id": "uposorgo",
+    "title": "উপসর্গ",
+    "chapter": "তৃতীয় অধ্যায়, সপ্তম পরিচ্ছেদ",
+    "file": "data/uposorgo.json",
+    "count": 116
   }
 ]
