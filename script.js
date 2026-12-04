@@ -3,10 +3,10 @@
   "use strict";
   const state = { topics: [], currentTopicId: null, topicData: null, activeCategory: "all", activeSubtype: "all", searchQuery: "", defsExpanded: true };
   const dom = {
-    topicNav: document.getElementById("topicNav"), statusBox: document.getElementById("statusBox"), chapterBadge: document.getElementById("chapterBadge"), topicTitle: document.getElementById("topicTitle"), topicSource: document.getElementById("topicSource"),
+    topicNav: document.getElementById("topicNav"), footerTopic: document.getElementById("footerTopic"), footerYear: document.getElementById("footerYear"), footerTopBtn: document.getElementById("footerTopBtn"), statusBox: document.getElementById("statusBox"), chapterBadge: document.getElementById("chapterBadge"), topicTitle: document.getElementById("topicTitle"), topicSource: document.getElementById("topicSource"),
     statExamples: document.getElementById("statExamples"), statCategories: document.getElementById("statCategories"), statDefinitions: document.getElementById("statDefinitions"), definitionsGrid: document.getElementById("definitionsGrid"), toggleDefsBtn: document.getElementById("toggleDefsBtn"),
     searchInput: document.getElementById("searchInput"), clearSearchBtn: document.getElementById("clearSearchBtn"), subtypeSelect: document.getElementById("subtypeSelect"), categoryChips: document.getElementById("categoryChips"), resultsCount: document.getElementById("resultsCount"),
-    examplesContainer: document.getElementById("examplesContainer"), printBtn: document.getElementById("printBtn"), themeToggleBtn: document.getElementById("themeToggleBtn"), backToTopBtn: document.getElementById("backToTopBtn")
+    examplesContainer: document.getElementById("examplesContainer"), printBtn: document.getElementById("printBtn"), themeToggleBtn: document.getElementById("themeToggleBtn"), backToTopBtn: document.getElementById("backToTopBtn"), footerProgressFill: document.getElementById("footerProgressFill"), footerProgressText: document.getElementById("footerProgressText")
   };
   const BN_DIGITS = ["০","১","২","৩","৪","৫","৬","৭","৮","৯"];
   function toBnNum(num) { return String(num).replace(/\d/g, d => BN_DIGITS[Number(d)]); }
@@ -123,6 +123,7 @@
       const data = await res.json();
       if (!data.meta || !Array.isArray(data.categories) || !Array.isArray(data.definitions)) throw new Error("অধ্যায়ের JSON কাঠামো সঠিক নয়।");
       state.topicData = data;
+      if (dom.footerTopic) dom.footerTopic.textContent = "বর্তমান অধ্যায়: " + (data.meta.title || topic.title);
       document.title = (data.meta.title || topic.title) + " | SSC বাংলা ভাষার ব্যাকরণ | GCP";
       updateSeoMetadata(data.meta, topic);
       if (window.history && window.history.replaceState) { const url = new URL(window.location.href); url.searchParams.set("topic", topic.id); window.history.replaceState({}, "", url.toString()); }
@@ -196,8 +197,15 @@
   function bindEvents() {
     const siteHeader = document.querySelector(".site-header");
     const updateHeaderState = () => siteHeader && siteHeader.classList.toggle("is-scrolled", window.scrollY > 28);
-    updateHeaderState();
-    window.addEventListener("scroll", updateHeaderState, { passive: true });
+    const updateReadingProgress = () => {
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = scrollable > 0 ? Math.min(100, Math.max(0, (window.scrollY / scrollable) * 100)) : 0;
+      if (dom.footerProgressFill) dom.footerProgressFill.style.width = progress.toFixed(1) + "%";
+      if (dom.footerProgressText) dom.footerProgressText.textContent = toBnNum(Math.round(progress)) + "%";
+    };
+    updateHeaderState(); updateReadingProgress();
+    window.addEventListener("scroll", () => { updateHeaderState(); updateReadingProgress(); }, { passive: true });
+    window.addEventListener("resize", updateReadingProgress, { passive: true });
     dom.searchInput.addEventListener("input", e => { state.searchQuery = e.target.value; dom.clearSearchBtn.classList.toggle("hidden", !state.searchQuery); renderExamples(); });
     dom.clearSearchBtn.addEventListener("click", () => { state.searchQuery = ""; dom.searchInput.value = ""; dom.clearSearchBtn.classList.add("hidden"); dom.searchInput.focus(); renderExamples(); });
     dom.subtypeSelect.addEventListener("change", e => { state.activeSubtype = e.target.value; renderExamples(); });
@@ -239,8 +247,21 @@
       }
     });
     dom.printBtn.addEventListener("click", () => window.print()); dom.themeToggleBtn.addEventListener("click",toggleTheme);
-    window.addEventListener("scroll", () => dom.backToTopBtn.classList.toggle("hidden",window.scrollY < 350));
-    dom.backToTopBtn.addEventListener("click", () => window.scrollTo({top:0,behavior:"smooth"}));
+    const updateFooterProgress = () => {
+          const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+          const percent = Math.min(100, Math.max(0, Math.round((window.scrollY / maxScroll) * 100)));
+          if (dom.footerProgressFill) dom.footerProgressFill.style.width = percent + "%";
+          if (dom.footerProgressText) dom.footerProgressText.textContent = toBnNum(percent) + "%";
+          const footer = document.querySelector(".site-footer");
+          const footerIsVisible = footer && footer.getBoundingClientRect().top < window.innerHeight;
+          dom.backToTopBtn.classList.toggle("hidden", window.scrollY < 350 || footerIsVisible);
+        };
+        updateFooterProgress();
+        window.addEventListener("scroll", updateFooterProgress, { passive: true });
+        window.addEventListener("resize", updateFooterProgress);
+        dom.backToTopBtn.addEventListener("click", () => window.scrollTo({top:0,behavior:"smooth"}));
+    if (dom.footerTopBtn) dom.footerTopBtn.addEventListener("click", () => window.scrollTo({top:0,behavior:"smooth"}));
   }
+  if (dom.footerYear) dom.footerYear.textContent = new Date().getFullYear();
   initTheme(); bindEvents(); loadTopics();
 })();

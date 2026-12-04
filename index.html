@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=gcp-header-seo-v1" />
+  <link rel="stylesheet" href="style.css?v=gcp-footer-dynamic-v1" />
 </head>
 <body>
   <header class="site-header no-print">
@@ -69,7 +69,24 @@
     <section id="examplesContainer" class="examples-container"></section>
   </main>
   <button id="backToTopBtn" class="back-to-top no-print hidden" type="button" aria-label="ওপরে যান">↑</button>
-  <footer class="site-footer"><div class="container footer-inner"><p>SSC বাংলা ভাষার ব্যাকরণ — ডিজিটাল রিভিশন শীট</p><p class="footer-sub no-print">নতুন অধ্যায় যোগ করতে data/ ফোল্ডারে JSON ফাইল ও topics.json আপডেট করুন।</p></div></footer>
-  <script src="script.js?v=gcp-header-seo-v1"></script>
+  <footer class="site-footer no-print">
+    <div class="footer-reading-progress" aria-label="পাতা পড়ার অগ্রগতি"><span id="footerProgressFill"></span></div>
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="footer-mark" aria-hidden="true">GCP</span>
+        <div class="footer-brand-copy">
+          <span class="footer-kicker">GC PROKASH <span class="footer-dot"></span> LEARNING</span>
+          <strong>SSC বাংলা ভাষার ব্যাকরণ</strong>
+          <span class="footer-tagline">শিখি, বুঝি, প্রস্তুতি গড়ি।</span>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span id="footerTopic" class="footer-current-topic">বর্তমান অধ্যায়: লোড হচ্ছে...</span><span class="footer-progress-label">পড়ার অগ্রগতি <strong id="footerProgressText">০%</strong></span>
+        <span class="footer-copyright">© <span id="footerYear"></span> GCP Learning</span>
+        <button id="footerTopBtn" class="footer-top-btn" type="button" aria-label="পাতার ওপরে যান">ওপরে যান <span aria-hidden="true">↑</span></button>
+      </div>
+    </div>
+  </footer>
+  <script src="script.js?v=gcp-footer-dynamic-v1"></script>
 </body>
 </html>
