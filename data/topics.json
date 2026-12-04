@@ -12,5 +12,12 @@
     "chapter": "দ্বিতীয় অধ্যায়, চতুর্থ পরিচ্ছেদ",
     "file": "data/sondhi.json",
     "count": 361
+  },
+  {
+    "id": "bagdhara",
+    "title": "বাগধারা",
+    "chapter": "পঞ্চম অধ্যায়, দ্বিতীয় পরিচ্ছেদ",
+    "file": "data/bagdhara.json",
+    "count": 219
   }
 ]
