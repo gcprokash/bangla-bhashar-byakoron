@@ -123,8 +123,8 @@
       matched.forEach(ex => { const key = ex.subType || "সাধারণ"; if (!subMap.has(key)) subMap.set(key, []); subMap.get(key).push(ex); });
       const subBlocks = [];
       subMap.forEach((items,subName) => {
-        const rows = items.map((item,idx) => '<tr><td class="col-sl">' + toBnNum(idx+1) + '</td><td class="col-word">' + highlightText(item.word,query) + '</td><td class="col-analysis"><span class="answer-text" title="উত্তর দেখতে/লুকাতে ক্লিক করুন">' + highlightText(item.analysis,query) + '</span></td><td class="col-rule">' + highlightText(item.rule || "",query) + '</td><td class="col-note">' + (item.note ? '<span class="note-pill">' + highlightText(item.note,query) + '</span>' : '') + '</td></tr>').join("");
-        const mobileCards = items.map((item,idx) => '<article class="mobile-example-card"><h4 class="mobile-example-word">' + toBnNum(idx+1) + '. ' + highlightText(item.word,query) + '</h4><div class="mobile-example-field"><span class="mobile-example-label">' + escapeHtml(analysisLabel) + '</span><span class="mobile-example-value answer-text" title="প্র্যাকটিস মোডে ক্লিক করে উত্তর দেখুন">' + highlightText(item.analysis,query) + '</span></div>' + (item.rule ? '<div class="mobile-example-field"><span class="mobile-example-label">নিয়ম / চেনার সূত্র</span><span class="mobile-example-value">' + highlightText(item.rule,query) + '</span></div>' : '') + (item.note ? '<div class="mobile-example-field"><span class="mobile-example-label">বিশেষ নোট</span><span class="mobile-example-note">' + highlightText(item.note,query) + '</span></div>' : '') + '</article>').join("");
+        const rows = items.map((item,idx) => '<tr><td class="col-sl">' + toBnNum(idx+1) + '</td><td class="col-word">' + highlightText(item.word,query) + '</td><td class="col-analysis"><span class="answer-text" title="প্র্যাকটিস মোডে উত্তর দেখতে ক্লিক করুন">' + highlightText(item.analysis,query) + '</span><button type="button" class="answer-toggle no-print" aria-pressed="false">অনুশীলন</button></td><td class="col-rule">' + highlightText(item.rule || "",query) + '</td><td class="col-note">' + (item.note ? '<span class="note-pill">' + highlightText(item.note,query) + '</span>' : '') + '</td></tr>').join("");
+        const mobileCards = items.map((item,idx) => '<article class="mobile-example-card"><h4 class="mobile-example-word">' + toBnNum(idx+1) + '. ' + highlightText(item.word,query) + '</h4><div class="mobile-example-field"><span class="mobile-example-label">' + escapeHtml(analysisLabel) + '</span><span class="mobile-example-value answer-text">' + highlightText(item.analysis,query) + '</span><button type="button" class="answer-toggle no-print" aria-pressed="false">অনুশীলন</button></div>' + (item.rule ? '<div class="mobile-example-field"><span class="mobile-example-label">নিয়ম / চেনার সূত্র</span><span class="mobile-example-value">' + highlightText(item.rule,query) + '</span></div>' : '') + (item.note ? '<div class="mobile-example-field"><span class="mobile-example-label">বিশেষ নোট</span><span class="mobile-example-note">' + highlightText(item.note,query) + '</span></div>' : '') + '</article>').join("");
         subBlocks.push('<div class="subtype-group"><div class="subtype-bar"><span class="subtype-name">' + highlightText(subName,query) + ' (' + toBnNum(items.length) + ')</span></div><div class="table-wrap"><table class="examples-table"><thead><tr><th class="col-sl">ক্রম</th><th class="col-word">' + escapeHtml(wordLabel) + '</th><th class="col-analysis">' + escapeHtml(analysisLabel) + '</th><th class="col-rule">নিয়ম / চেনার সূত্র</th><th class="col-note">বিশেষ নোট</th></tr></thead><tbody>' + rows + '</tbody></table></div><div class="mobile-example-list">' + mobileCards + '</div></div>');
       });
       htmlParts.push('<section class="category-block"><div class="category-head"><div><h3 class="category-title">' + escapeHtml(cat.title || cat.name) + '</h3><p class="category-rule">' + escapeHtml(cat.rule || "") + '</p></div><div class="category-badges">' + (cat.meaning ? '<span class="meta-badge">' + escapeHtml(cat.meaning) + '</span>' : '') + '<span class="meta-badge">' + toBnNum(matched.length) + 'টি উদাহরণ</span></div></div>' + subBlocks.join("") + '</section>');
@@ -138,7 +138,22 @@
     dom.subtypeSelect.addEventListener("change", e => { state.activeSubtype = e.target.value; renderExamples(); });
     dom.toggleDefsBtn.addEventListener("click", () => { state.defsExpanded = !state.defsExpanded; dom.definitionsGrid.classList.toggle("hidden", !state.defsExpanded); dom.toggleDefsBtn.textContent = state.defsExpanded ? "সংকুচিত করুন ▲" : "বিস্তারিত দেখুন ▼"; dom.toggleDefsBtn.setAttribute("aria-expanded", String(state.defsExpanded)); });
     dom.practiceToggleBtn.addEventListener("click", () => { state.practiceMode = !state.practiceMode; document.body.classList.toggle("practice-mode",state.practiceMode); dom.practiceToggleBtn.classList.toggle("active",state.practiceMode); dom.practiceToggleBtn.setAttribute("aria-pressed",String(state.practiceMode)); dom.practiceToggleLabel.textContent = state.practiceMode ? "প্র্যাকটিস চালু" : "প্র্যাকটিস মোড"; dom.practiceHint.classList.toggle("hidden",!state.practiceMode); document.querySelectorAll(".answer-text.revealed").forEach(el => el.classList.remove("revealed")); });
-    dom.examplesContainer.addEventListener("click", e => { if (!state.practiceMode) return; const target = e.target.closest(".answer-text"); if (target) target.classList.toggle("revealed"); });
+    dom.examplesContainer.addEventListener("click", e => {
+      const button = e.target.closest(".answer-toggle");
+      if (button) {
+        const group = button.closest("tr, .mobile-example-field");
+        const answer = group && group.querySelector(".answer-text");
+        if (!answer) return;
+        const hidden = !answer.classList.contains("practice-hidden");
+        answer.classList.toggle("practice-hidden", hidden);
+        button.textContent = hidden ? "উত্তর দেখুন" : "অনুশীলন";
+        button.setAttribute("aria-pressed", String(hidden));
+        return;
+      }
+      if (!state.practiceMode) return;
+      const target = e.target.closest(".answer-text");
+      if (target) target.classList.toggle("revealed");
+    });
     dom.printBtn.addEventListener("click", () => window.print()); dom.themeToggleBtn.addEventListener("click",toggleTheme);
     window.addEventListener("scroll", () => dom.backToTopBtn.classList.toggle("hidden",window.scrollY < 350));
     dom.backToTopBtn.addEventListener("click", () => window.scrollTo({top:0,behavior:"smooth"}));
