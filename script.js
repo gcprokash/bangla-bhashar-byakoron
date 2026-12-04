@@ -1,12 +1,12 @@
 /* SSC বাংলা ভাষার ব্যাকরণ — মূল জাভাস্ক্রিপ্ট */
 (function () {
   "use strict";
-  const state = { topics: [], currentTopicId: null, topicData: null, activeCategory: "all", activeSubtype: "all", searchQuery: "", practiceMode: false, defsExpanded: true };
+  const state = { topics: [], currentTopicId: null, topicData: null, activeCategory: "all", activeSubtype: "all", searchQuery: "", defsExpanded: true };
   const dom = {
     topicNav: document.getElementById("topicNav"), statusBox: document.getElementById("statusBox"), chapterBadge: document.getElementById("chapterBadge"), topicTitle: document.getElementById("topicTitle"), topicSource: document.getElementById("topicSource"),
     statExamples: document.getElementById("statExamples"), statCategories: document.getElementById("statCategories"), statDefinitions: document.getElementById("statDefinitions"), definitionsGrid: document.getElementById("definitionsGrid"), toggleDefsBtn: document.getElementById("toggleDefsBtn"),
-    searchInput: document.getElementById("searchInput"), clearSearchBtn: document.getElementById("clearSearchBtn"), subtypeSelect: document.getElementById("subtypeSelect"), categoryChips: document.getElementById("categoryChips"), resultsCount: document.getElementById("resultsCount"), practiceHint: document.getElementById("practiceHint"),
-    examplesContainer: document.getElementById("examplesContainer"), practiceToggleBtn: document.getElementById("practiceToggleBtn"), practiceToggleLabel: document.getElementById("practiceToggleLabel"), printBtn: document.getElementById("printBtn"), themeToggleBtn: document.getElementById("themeToggleBtn"), backToTopBtn: document.getElementById("backToTopBtn")
+    searchInput: document.getElementById("searchInput"), clearSearchBtn: document.getElementById("clearSearchBtn"), subtypeSelect: document.getElementById("subtypeSelect"), categoryChips: document.getElementById("categoryChips"), resultsCount: document.getElementById("resultsCount"),
+    examplesContainer: document.getElementById("examplesContainer"), printBtn: document.getElementById("printBtn"), themeToggleBtn: document.getElementById("themeToggleBtn"), backToTopBtn: document.getElementById("backToTopBtn")
   };
   const BN_DIGITS = ["০","১","২","৩","৪","৫","৬","৭","৮","৯"];
   function toBnNum(num) { return String(num).replace(/\d/g, d => BN_DIGITS[Number(d)]); }
@@ -137,7 +137,6 @@
     dom.clearSearchBtn.addEventListener("click", () => { state.searchQuery = ""; dom.searchInput.value = ""; dom.clearSearchBtn.classList.add("hidden"); dom.searchInput.focus(); renderExamples(); });
     dom.subtypeSelect.addEventListener("change", e => { state.activeSubtype = e.target.value; renderExamples(); });
     dom.toggleDefsBtn.addEventListener("click", () => { state.defsExpanded = !state.defsExpanded; dom.definitionsGrid.classList.toggle("hidden", !state.defsExpanded); dom.toggleDefsBtn.textContent = state.defsExpanded ? "সংকুচিত করুন ▲" : "বিস্তারিত দেখুন ▼"; dom.toggleDefsBtn.setAttribute("aria-expanded", String(state.defsExpanded)); });
-    dom.practiceToggleBtn.addEventListener("click", () => { state.practiceMode = !state.practiceMode; document.body.classList.toggle("practice-mode",state.practiceMode); dom.practiceToggleBtn.classList.toggle("active",state.practiceMode); dom.practiceToggleBtn.setAttribute("aria-pressed",String(state.practiceMode)); dom.practiceToggleLabel.textContent = state.practiceMode ? "প্র্যাকটিস চালু" : "প্র্যাকটিস মোড"; dom.practiceHint.classList.toggle("hidden",!state.practiceMode); document.querySelectorAll(".answer-text.revealed").forEach(el => el.classList.remove("revealed")); });
     dom.examplesContainer.addEventListener("click", e => {
       const collapseButton = e.target.closest(".category-collapse-btn");
       if (collapseButton) {
@@ -158,9 +157,6 @@
         practiceButton.setAttribute("aria-pressed", String(active));
         return;
       }
-      if (!state.practiceMode) return;
-      const target = e.target.closest(".answer-text");
-      if (target) target.classList.toggle("revealed");
     });
     dom.printBtn.addEventListener("click", () => window.print()); dom.themeToggleBtn.addEventListener("click",toggleTheme);
     window.addEventListener("scroll", () => dom.backToTopBtn.classList.toggle("hidden",window.scrollY < 350));
