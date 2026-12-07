@@ -103,5 +103,12 @@
     "chapter": "তৃতীয় অধ্যায়, পঞ্চম পরিচ্ছেদ",
     "file": "data/podashrito.json",
     "count": 44
+  },
+  {
+    "id": "bakyo_prokoron",
+    "title": "বাক্য প্রকরণ",
+    "chapter": "পঞ্চম অধ্যায়, প্রথম পরিচ্ছেদ",
+    "file": "data/bakyo_prokoron.json",
+    "count": 80
   }
 ]
