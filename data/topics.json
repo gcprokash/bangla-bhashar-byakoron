@@ -4,7 +4,7 @@
     "title": "সমাস",
     "chapter": "তৃতীয় অধ্যায়, ষষ্ঠ পরিচ্ছেদ",
     "file": "data/somas.json",
-    "count": 0
+    "count": 411
   },
   {
     "id": "sondhi",
@@ -22,24 +22,24 @@
   },
   {
     "id": "shobdartho",
-    "title": "সমার্থক, বিভিন্নার্থক ও বিপরীতার্থক শব্দ",
+    "title": "সমার্থক ও বিপরীত শব্দ",
     "chapter": "পঞ্চম অধ্যায়, দ্বিতীয় পরিচ্ছেদ",
     "file": "data/shobdartho.json",
     "count": 243
   },
   {
-    "id": "karok",
-    "title": "কারক ও বিভক্তি (সম্বন্ধ ও সম্বোধন পদসহ)",
-    "chapter": "চতুর্থ অধ্যায়, সপ্তম পরিচ্ছেদ",
-    "file": "data/karok.json",
-    "count": 154
-  },
-  {
     "id": "ek_kothay_prokash",
-    "title": "এক কথায় প্রকাশ (বাক্য সংক্ষেপণ)",
+    "title": "এক কথায় প্রকাশ",
     "chapter": "পঞ্চম অধ্যায়, প্রথম পরিচ্ছেদ",
     "file": "data/ek_kothay_prokash.json",
     "count": 101
+  },
+  {
+    "id": "karok",
+    "title": "কারক ও বিভক্তি",
+    "chapter": "চতুর্থ অধ্যায়, সপ্তম পরিচ্ছেদ",
+    "file": "data/karok.json",
+    "count": 154
   },
   {
     "id": "uposorgo",
@@ -50,7 +50,7 @@
   },
   {
     "id": "bachyo",
-    "title": "বাচ্য এবং বাচ্য পরিবর্তন",
+    "title": "বাচ্য",
     "chapter": "পঞ্চম অধ্যায়, তৃতীয় পরিচ্ছেদ",
     "file": "data/bachyo.json",
     "count": 50
@@ -70,6 +70,13 @@
     "count": 105
   },
   {
+    "id": "songkhyabachok",
+    "title": "সংখ্যাবাচক শব্দ",
+    "chapter": "তৃতীয় অধ্যায়, তৃতীয় পরিচ্ছেদ",
+    "file": "data/songkhyabachok.json",
+    "count": 61
+  },
+  {
     "id": "bochon",
     "title": "বচন",
     "chapter": "তৃতীয় অধ্যায়, চতুর্থ পরিচ্ছেদ",
@@ -82,5 +89,19 @@
     "chapter": "পঞ্চম অধ্যায়, চতুর্থ পরিচ্ছেদ",
     "file": "data/ukti.json",
     "count": 40
+  },
+  {
+    "id": "notto_shotto",
+    "title": "ণ-ত্ব ও ষ-ত্ব বিধান",
+    "chapter": "দ্বিতীয় অধ্যায়, তৃতীয় পরিচ্ছেদ",
+    "file": "data/notto_shotto.json",
+    "count": 97
+  },
+  {
+    "id": "podashrito",
+    "title": "পদাশ্রিত নির্দেশক",
+    "chapter": "তৃতীয় অধ্যায়, পঞ্চম পরিচ্ছেদ",
+    "file": "data/podashrito.json",
+    "count": 44
   }
 ]
