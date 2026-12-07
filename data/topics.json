@@ -68,5 +68,12 @@
     "chapter": "তৃতীয় অধ্যায়, দ্বিতীয় পরিচ্ছেদ",
     "file": "data/dwirukto.json",
     "count": 105
+  },
+  {
+    "id": "bochon",
+    "title": "বচন",
+    "chapter": "তৃতীয় অধ্যায়, চতুর্থ পরিচ্ছেদ",
+    "file": "data/bochon.json",
+    "count": 69
   }
 ]
