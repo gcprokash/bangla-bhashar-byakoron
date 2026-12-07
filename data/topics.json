@@ -166,5 +166,26 @@
     "chapter": "চতুর্থ অধ্যায়, তৃতীয় পরিচ্ছেদ",
     "file": "data/kal_purush.json",
     "count": 27
+  },
+  {
+    "id": "bangla_onugga",
+    "title": "বাংলা অনুজ্ঞা",
+    "chapter": "চতুর্থ অধ্যায়, চতুর্থ পরিচ্ছেদ",
+    "file": "data/bangla_onugga.json",
+    "count": 17
+  },
+  {
+    "id": "shomapika_oshomapika_jougik",
+    "title": "সমাপিকা, অসমাপিকা ও যৌগিক ক্রিয়ার প্রয়োগ",
+    "chapter": "চতুর্থ অধ্যায়, চতুর্থ পরিচ্ছেদ",
+    "file": "data/shomapika_oshomapika_jougik.json",
+    "count": 33
+  },
+  {
+    "id": "kriyapod",
+    "title": "ক্রিয়াপদ",
+    "chapter": "চতুর্থ অধ্যায়, দ্বিতীয় পরিচ্ছেদ",
+    "file": "data/kriyapod.json",
+    "count": 17
   }
 ]
