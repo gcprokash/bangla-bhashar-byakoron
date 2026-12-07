@@ -117,5 +117,54 @@
     "chapter": "পঞ্চম অধ্যায়, ষষ্ঠ ও সপ্তম পরিচ্ছেদ",
     "file": "data/bakyo_shreni_podokrom.json",
     "count": 65
+  },
+  {
+    "id": "birom_chinho",
+    "title": "বিরাম চিহ্ন",
+    "chapter": "পঞ্চম অধ্যায়, পঞ্চম পরিচ্ছেদ",
+    "file": "data/birom_chinho.json",
+    "count": 50
+  },
+  {
+    "id": "onusorgo",
+    "title": "অনুসর্গ",
+    "chapter": "চতুর্থ অধ্যায়, অষ্টম পরিচ্ছেদ",
+    "file": "data/onusorgo.json",
+    "count": 51
+  },
+  {
+    "id": "dhonir_poriborton",
+    "title": "ধ্বনির পরিবর্তন",
+    "chapter": "দ্বিতীয় অধ্যায়, দ্বিতীয় পরিচ্ছেদ",
+    "file": "data/dhonir_poriborton.json",
+    "count": 65
+  },
+  {
+    "id": "krit_protyoy",
+    "title": "কৃৎ-প্রত্যয়",
+    "chapter": "তৃতীয় অধ্যায়, নবম পরিচ্ছেদ",
+    "file": "data/krit_protyoy.json",
+    "count": 50
+  },
+  {
+    "id": "toddhit_protyoy",
+    "title": "তদ্ধিত প্রত্যয়",
+    "chapter": "তৃতীয় অধ্যায়, দশম পরিচ্ছেদ",
+    "file": "data/toddhit_protyoy.json",
+    "count": 47
+  },
+  {
+    "id": "pod_prokoron",
+    "title": "পদ-প্রকরণ",
+    "chapter": "চতুর্থ অধ্যায়, প্রথম পরিচ্ছেদ",
+    "file": "data/pod_prokoron.json",
+    "count": 35
+  },
+  {
+    "id": "kal_purush",
+    "title": "কাল, পুরুষ এবং কালের বিশিষ্ট প্রয়োগ",
+    "chapter": "চতুর্থ অধ্যায়, তৃতীয় পরিচ্ছেদ",
+    "file": "data/kal_purush.json",
+    "count": 27
   }
 ]
