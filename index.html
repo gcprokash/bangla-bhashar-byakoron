@@ -1,92 +1,22 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="bn" data-theme="light">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SSC বাংলা ভাষার ব্যাকরণ | GCP</title>
-  <meta name="description" content="GCP-এর SSC বাংলা ভাষার ব্যাকরণ: সমাস, সন্ধি, সংজ্ঞা, প্রকারভেদ, নিয়ম ও বোর্ড বইয়ের উদাহরণ নিয়ে সাজানো ডিজিটাল রিভিশন শীট।" />
-  <meta name="robots" content="index, follow, max-image-preview:large" />
-  <meta name="theme-color" content="#17465f" />
-  <link rel="canonical" href="https://gcprokash.github.io/bangla-bhashar-byakoron/" />
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="GCP | GC Prokash" />
-  <meta property="og:title" content="SSC বাংলা ভাষার ব্যাকরণ | GCP" />
-  <meta property="og:description" content="সংজ্ঞা, প্রকারভেদ, নিয়ম ও বোর্ড বইয়ের উদাহরণসহ বাংলা ব্যাকরণের ডিজিটাল রিভিশন শীট।" />
-  <meta property="og:url" content="https://gcprokash.github.io/bangla-bhashar-byakoron/" />
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="SSC বাংলা ভাষার ব্যাকরণ | GCP" />
-  <meta name="twitter:description" content="GCP-এর বাংলা ব্যাকরণ ডিজিটাল রিভিশন শীট।" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=gcp-footer-dynamic-v1" />
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SSC বাংলা ভাষার ব্যাকরণ | GCP Learning</title>
+<meta name="description" content="SSC বাংলা ভাষার ব্যাকরণ শিখুন অধ্যায়ভিত্তিক সংজ্ঞা, নিয়ম ও উদাহরণসহ।">
+<meta name="robots" content="index,follow,max-image-preview:large"><meta name="theme-color" content="#151a32">
+<link rel="canonical" href="https://gcprokash.github.io/bangla-bhashar-byakoron/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="GCP Learning"><meta property="og:title" content="SSC বাংলা ভাষার ব্যাকরণ | GCP Learning"><meta property="og:description" content="অধ্যায়ভিত্তিক বাংলা ব্যাকরণ, সংজ্ঞা, নিয়ম ও উদাহরণ—এক জায়গায়।">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="home.css?v=premium-home-v1">
 </head>
-<body>
-  <header class="site-header no-print">
-    <div class="container header-inner">
-      <a class="brand" href="./" aria-label="GCP বাংলা ব্যাকরণ হোম">
-        <span class="brand-mark" aria-hidden="true"><span>G</span><span>C</span><span>P</span></span>
-        <span class="brand-copy">
-          <span class="brand-kicker">GC PROKASH <span class="brand-dot"></span> LEARNING</span>
-          <h1 class="brand-title">SSC বাংলা ভাষার ব্যাকরণ</h1>
-          <span class="brand-sub">সংজ্ঞা, প্রকারভেদ ও বোর্ড বইয়ের উদাহরণ</span>
-        </span>
-      </a>
-      <div class="header-actions">
-        <button id="printBtn" class="btn btn-primary" type="button"><span>🖨️</span><span>প্রিন্ট / PDF</span></button>
-        <button id="themeToggleBtn" class="btn btn-icon-only" type="button" title="ডার্ক/লাইট মোড" aria-label="থিম পরিবর্তন">🌙</button>
-      </div>
-    </div>
-    <nav class="topic-nav" aria-label="অধ্যায় তালিকা"><div class="container topic-nav-inner" id="topicNav"></div></nav>
-  </header>
-  <main class="container main-content">
-    <div id="statusBox" class="status-box hidden" role="alert"></div>
-    <section class="topic-hero" id="topicHero">
-      <div class="hero-top">
-        <div><span class="chapter-badge" id="chapterBadge">লোড হচ্ছে...</span><h2 class="topic-title" id="topicTitle">সমাস</h2><p class="topic-source" id="topicSource"></p></div>
-        <div class="hero-stats">
-          <div class="stat-pill"><strong id="statExamples">0</strong><span>মোট উদাহরণ</span></div>
-          <div class="stat-pill"><strong id="statCategories">0</strong><span>মূল প্রকার</span></div>
-          <div class="stat-pill"><strong id="statDefinitions">0</strong><span>সংজ্ঞা ও পরিভাষা</span></div>
-        </div>
-      </div>
-    </section>
-    <section class="card section-block" id="definitionsSection">
-      <div class="section-header">
-        <div><h3 class="section-title">সংজ্ঞা, পরিভাষা ও মূল প্রকারভেদ</h3><p class="section-desc">একনজরে বোর্ড বইয়ের গুরুত্বপূর্ণ সংজ্ঞা ও চেনার উপায়</p></div>
-        <button id="toggleDefsBtn" class="btn btn-ghost no-print" type="button" aria-expanded="true">সংকুচিত করুন ▲</button>
-      </div>
-      <div id="definitionsGrid" class="definitions-grid"></div>
-    </section>
-    <section class="controls-bar no-print" id="controlsBar">
-      <div class="search-row">
-        <div class="search-wrap"><span class="search-icon">🔍</span><input type="search" id="searchInput" class="search-input" placeholder="শব্দ, ব্যাসবাক্য বা উপ-প্রকার খুঁজুন..." autocomplete="off" /><button id="clearSearchBtn" class="clear-search hidden" type="button" aria-label="সার্চ মুছুন">✕</button></div>
-        <select id="subtypeSelect" class="subtype-select" aria-label="উপ-প্রকার ফিল্টার"><option value="all">সব উপ-প্রকার</option></select>
-      </div>
-      <div class="chips-row" id="categoryChips" role="tablist" aria-label="মূল প্রকার ফিল্টার"></div>
-      <div class="results-meta"><span id="resultsCount">দেখানো হচ্ছে: ০টি উদাহরণ</span><span id="practiceHint" class="practice-hint hidden">প্র্যাকটিস মোড চালু: ঝাপসা উত্তরে ক্লিক করে উত্তর দেখুন।</span></div>
-    </section>
-    <section id="examplesContainer" class="examples-container"></section>
-  </main>
-  <button id="backToTopBtn" class="back-to-top no-print hidden" type="button" aria-label="ওপরে যান">↑</button>
-  <footer class="site-footer no-print">
-    <div class="footer-reading-progress" aria-label="পাতা পড়ার অগ্রগতি"><span id="footerProgressFill"></span></div>
-    <div class="container footer-inner">
-      <div class="footer-brand">
-        <span class="footer-mark" aria-hidden="true">GCP</span>
-        <div class="footer-brand-copy">
-          <span class="footer-kicker">GC PROKASH <span class="footer-dot"></span> LEARNING</span>
-          <strong>SSC বাংলা ভাষার ব্যাকরণ</strong>
-          <span class="footer-tagline">শিখি, বুঝি, প্রস্তুতি গড়ি।</span>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <span id="footerTopic" class="footer-current-topic">বর্তমান অধ্যায়: লোড হচ্ছে...</span><span class="footer-progress-label">পড়ার অগ্রগতি <strong id="footerProgressText">০%</strong></span>
-        <span class="footer-copyright">© <span id="footerYear"></span> GCP Learning</span>
-        <button id="footerTopBtn" class="footer-top-btn" type="button" aria-label="পাতার ওপরে যান">ওপরে যান <span aria-hidden="true">↑</span></button>
-      </div>
-    </div>
-  </footer>
-  <script src="script.js?v=gcp-footer-dynamic-v1"></script>
-</body>
-</html>
+<body class="home-page">
+<header class="topbar"><div class="wrap nav"><a class="brand" href="./"><span class="brand-logo">GCP</span><span><small>GC PROKASH · LEARNING</small><b>বাংলা ভাষার ব্যাকরণ</b></span></a><div class="nav-actions"><a href="#chapters" class="nav-cta">অধ্যায়সমূহ <span>↘</span></a><button id="themeToggle" class="theme-btn" aria-label="থিম পরিবর্তন">☾</button></div></div></header>
+<main>
+<section class="hero"><div class="hero-grid"></div><div class="wrap hero-inner"><div class="hero-copy"><span class="eyebrow"><i></i> GCP LEARNING EXPERIENCE</span><h1>বাংলা ব্যাকরণ<br><em>শিখি সহজে,</em><br>প্রস্তুতি গড়ি আত্মবিশ্বাসে।</h1><p>SSC বাংলা ভাষার ব্যাকরণের গুরুত্বপূর্ণ অধ্যায়, সংজ্ঞা, নিয়ম ও উদাহরণ—সবকিছু এখন সাজানো এক জায়গায়।</p><a class="hero-btn" href="#chapters">শেখা শুরু করো <b>→</b></a><div class="trust"><span>✓ অধ্যায়ভিত্তিক নোট</span><span>✓ উদাহরণসহ ব্যাখ্যা</span><span>✓ দ্রুত রিভিশন</span></div></div><div class="hero-visual" aria-hidden="true"><div class="orbit o1"></div><div class="orbit o2"></div><div class="book"><div class="book-top">GCP LEARNING</div><div class="book-title">বাংলা<br>ব্যাকরণ</div><div class="book-rule"></div><div class="book-foot">SSC · DIGITAL NOTES</div><span class="book-seal">G</span></div><div class="float-tag tag-a"><b>অ</b> শুদ্ধ বানান</div><div class="float-tag tag-b"><b>ক</b> নিয়ম ও উদাহরণ</div><div class="hero-count"><strong id="heroCount">২৭</strong><span>টি অধ্যায়</span></div></div></div></section>
+<section class="wrap stats"><article><span class="stat-icon">▤</span><div><b id="statTopics">২৭</b><small>টি অধ্যায়</small></div></article><article><span class="stat-icon">✦</span><div><b>উদাহরণসহ</b><small>সহজ ব্যাখ্যা</small></div></article><article><span class="stat-icon">⌕</span><div><b>দ্রুত খোঁজ</b><small>প্রয়োজনীয় বিষয়</small></div></article></section>
+<section class="wrap chapters" id="chapters"><div class="section-head"><div><span class="section-kicker">EXPLORE THE SYLLABUS</span><h2>তোমার অধ্যায়সমূহ</h2><p>যে বিষয়টি পড়তে চাও, সেটি বেছে নাও।</p></div><span class="total" id="total">২৭টি অধ্যায়</span></div><div class="tools"><label class="search"><span>⌕</span><input id="search" type="search" placeholder="অধ্যায়ের নাম লিখে খুঁজুন..." autocomplete="off"><kbd>/</kbd></label><small>কার্ডে ক্লিক করলেই পড়া শুরু হবে</small></div><div id="cards" class="cards"><p class="loading">অধ্যায়গুলো সাজানো হচ্ছে...</p></div><p id="empty" class="empty" hidden>এই নামে কোনো অধ্যায় পাওয়া যায়নি।</p></section>
+<section class="closing"><div class="wrap closing-inner"><div><span class="section-kicker">YOUR LEARNING, YOUR PACE</span><h2>প্রতিদিন একটু একটু করে এগিয়ে যাও।</h2><p>বিষয় বুঝে পড়ো, উদাহরণ অনুশীলন করো, প্রস্তুতি আরও মজবুত করো।</p></div><a href="#chapters">অধ্যায় দেখো <b>→</b></a></div></section>
+</main><footer><div class="wrap foot"><div class="foot-brand"><b>GCP</b><span><small>GC PROKASH · LEARNING</small><strong>SSC বাংলা ভাষার ব্যাকরণ</strong></span></div><span>© <i id="year"></i> GCP Learning</span></div></footer>
+<script src="home.js?v=premium-home-v1"></script></body></html>
