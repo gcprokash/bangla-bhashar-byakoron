@@ -110,5 +110,12 @@
     "chapter": "পঞ্চম অধ্যায়, প্রথম পরিচ্ছেদ",
     "file": "data/bakyo_prokoron.json",
     "count": 80
+  },
+  {
+    "id": "bakyo_shreni_podokrom",
+    "title": "বাক্যের শ্রেণিবিভাগ ও পদক্রম",
+    "chapter": "পঞ্চম অধ্যায়, ষষ্ঠ ও সপ্তম পরিচ্ছেদ",
+    "file": "data/bakyo_shreni_podokrom.json",
+    "count": 65
   }
 ]
