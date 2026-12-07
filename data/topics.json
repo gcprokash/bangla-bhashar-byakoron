@@ -61,5 +61,12 @@
     "chapter": "তৃতীয় অধ্যায়, প্রথম পরিচ্ছেদ",
     "file": "data/purush_stri.json",
     "count": 177
+  },
+  {
+    "id": "dwirukto",
+    "title": "দ্বিরুক্ত শব্দ",
+    "chapter": "তৃতীয় অধ্যায়, দ্বিতীয় পরিচ্ছেদ",
+    "file": "data/dwirukto.json",
+    "count": 105
   }
 ]
