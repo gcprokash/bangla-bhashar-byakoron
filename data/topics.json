@@ -75,5 +75,12 @@
     "chapter": "তৃতীয় অধ্যায়, চতুর্থ পরিচ্ছেদ",
     "file": "data/bochon.json",
     "count": 69
+  },
+  {
+    "id": "ukti",
+    "title": "উক্তি পরিবর্তন",
+    "chapter": "পঞ্চম অধ্যায়, চতুর্থ পরিচ্ছেদ",
+    "file": "data/ukti.json",
+    "count": 40
   }
 ]
